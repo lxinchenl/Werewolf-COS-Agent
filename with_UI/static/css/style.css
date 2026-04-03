@@ -1,0 +1,1690 @@
+/* ===== 基础样式 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #6c5ce7;
+    --secondary-color: #a29bfe;
+    --success-color: #00b894;
+    --danger-color: #e74c3c;
+    --warning-color: #fdcb6e;
+    --dark-bg: #1a1a2e;
+    --darker-bg: #16213e;
+    --card-bg: #0f3460;
+    --text-primary: #eaeaea;
+    --text-secondary: #a0a0a0;
+    --border-radius: 12px;
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Noto Serif SC', serif;
+    background: linear-gradient(135deg, var(--dark-bg) 0%, var(--darker-bg) 100%);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ===== 过场动画 ===== */
+.transition-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.5s ease;
+}
+
+/* 不同阶段背景 */
+.transition-overlay.night {
+    background: linear-gradient(180deg, #0a0a1a 0%, #1a1a3e 50%, #2d1b4e 100%);
+}
+
+.transition-overlay.day {
+    background: linear-gradient(180deg, #1e3c72 0%, #2a5298 50%, #7e8ba3 100%);
+}
+
+.transition-overlay.wolf {
+    background: linear-gradient(180deg, #1a0000 0%, #4a0000 50%, #2d0000 100%);
+}
+
+.transition-overlay.seer {
+    background: linear-gradient(180deg, #0a1a0a 0%, #1a3a1a 50%, #0d2d0d 100%);
+}
+
+.transition-overlay.witch {
+    background: linear-gradient(180deg, #1a0a2e 0%, #3a1a5e 50%, #2d1b4e 100%);
+}
+
+.transition-overlay.vote {
+    background: linear-gradient(180deg, #2a1a00 0%, #5a3a00 50%, #3d2b0d 100%);
+}
+
+.transition-overlay.death {
+    background: linear-gradient(180deg, #0a0a0a 0%, #2a0a0a 50%, #1a0000 100%);
+}
+
+.transition-content {
+    text-align: center;
+    animation: fadeInUp 1s ease;
+    position: relative;
+    z-index: 2;
+}
+
+/* 阶段图标 */
+.phase-icon {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin: 0 auto 30px;
+    position: relative;
+    animation: pulse 2s ease-in-out infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+}
+
+/* 夜晚 - 月亮 */
+.transition-overlay.night .phase-icon {
+    background: linear-gradient(135deg, #f39c12 0%, #f1c40f 50%, #e74c3c 100%);
+    box-shadow: 0 0 60px rgba(243, 156, 18, 0.6);
+}
+
+.transition-overlay.night .phase-icon::before {
+    content: '🌙';
+}
+
+/* 白天 - 太阳 */
+.transition-overlay.day .phase-icon {
+    background: linear-gradient(135deg, #f1c40f 0%, #f39c12 50%, #e74c3c 100%);
+    box-shadow: 0 0 80px rgba(241, 196, 15, 0.8);
+}
+
+.transition-overlay.day .phase-icon::before {
+    content: '☀️';
+}
+
+/* 狼人阶段 - 狼头 */
+.transition-overlay.wolf .phase-icon {
+    background: linear-gradient(135deg, #8b0000 0%, #4a0000 50%, #2d0000 100%);
+    box-shadow: 0 0 60px rgba(139, 0, 0, 0.8);
+    animation: wolfHowl 2s ease-in-out infinite;
+}
+
+.transition-overlay.wolf .phase-icon::before {
+    content: '🐺';
+}
+
+@keyframes wolfHowl {
+    0%, 100% { transform: scale(1) rotate(-5deg); }
+    50% { transform: scale(1.1) rotate(5deg); }
+}
+
+/* 预言家阶段 - 眼睛 */
+.transition-overlay.seer .phase-icon {
+    background: linear-gradient(135deg, #27ae60 0%, #2ecc71 50%, #1e8449 100%);
+    box-shadow: 0 0 60px rgba(39, 174, 96, 0.6);
+    animation: eyeGlow 2s ease-in-out infinite;
+}
+
+.transition-overlay.seer .phase-icon::before {
+    content: '👁️';
+}
+
+@keyframes eyeGlow {
+    0%, 100% { box-shadow: 0 0 40px rgba(39, 174, 96, 0.6); }
+    50% { box-shadow: 0 0 80px rgba(46, 204, 113, 0.9); }
+}
+
+/* 女巫阶段 - 药水 */
+.transition-overlay.witch .phase-icon {
+    background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 50%, #6c3483 100%);
+    box-shadow: 0 0 60px rgba(155, 89, 182, 0.6);
+    animation: potionBubble 2s ease-in-out infinite;
+}
+
+.transition-overlay.witch .phase-icon::before {
+    content: '🧪';
+}
+
+@keyframes potionBubble {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* 投票阶段 - 天平 */
+.transition-overlay.vote .phase-icon {
+    background: linear-gradient(135deg, #f39c12 0%, #e67e22 50%, #d35400 100%);
+    box-shadow: 0 0 60px rgba(243, 156, 18, 0.6);
+    animation: scaleBalance 2s ease-in-out infinite;
+}
+
+.transition-overlay.vote .phase-icon::before {
+    content: '⚖️';
+}
+
+@keyframes scaleBalance {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+/* 死亡阶段 - 骷髅 */
+.transition-overlay.death .phase-icon {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 50%, #1a252f 100%);
+    box-shadow: 0 0 60px rgba(231, 76, 60, 0.6);
+    animation: deathPulse 2s ease-in-out infinite;
+}
+
+.transition-overlay.death .phase-icon::before {
+    content: '💀';
+}
+
+@keyframes deathPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* 副标题 */
+.transition-subtext {
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 20px;
+    animation: fadeIn 1.5s ease;
+}
+
+/* 特效容器 */
+.effects-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* 星星效果 - 夜晚 */
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s ease-in-out infinite;
+}
+
+/* 血滴效果 - 狼人阶段 */
+.blood-drop {
+    position: absolute;
+    width: 8px;
+    height: 12px;
+    background: linear-gradient(180deg, #e74c3c 0%, #8b0000 100%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: bloodFall 3s ease-in infinite;
+    opacity: 0.7;
+}
+
+@keyframes bloodFall {
+    0% {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.7;
+    }
+    90% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+/* 神秘光点 - 预言家阶段 */
+.mystic-orb {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: radial-gradient(circle, rgba(46, 204, 113, 0.8) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: orbFloat 4s ease-in-out infinite;
+}
+
+@keyframes orbFloat {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.5;
+    }
+    25% {
+        transform: translate(20px, -30px) scale(1.2);
+        opacity: 0.8;
+    }
+    50% {
+        transform: translate(-10px, -50px) scale(0.8);
+        opacity: 0.6;
+    }
+    75% {
+        transform: translate(-30px, -20px) scale(1.1);
+        opacity: 0.9;
+    }
+}
+
+/* 药水气泡 - 女巫阶段 */
+.potion-bubble {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: radial-gradient(circle at 30% 30%, rgba(155, 89, 182, 0.6), rgba(142, 68, 173, 0.3));
+    border-radius: 50%;
+    animation: bubbleRise 3s ease-in infinite;
+    border: 1px solid rgba(155, 89, 182, 0.4);
+}
+
+@keyframes bubbleRise {
+    0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.6;
+    }
+    80% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-20px) scale(1);
+        opacity: 0;
+    }
+}
+
+/* 死亡阴影 - 死亡阶段 */
+.death-shadow {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(231, 76, 60, 0.2) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: shadowPulse 3s ease-in-out infinite;
+}
+
+@keyframes shadowPulse {
+    0%, 100% {
+        transform: scale(0.8);
+        opacity: 0.3;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.6;
+    }
+}
+
+.transition-text {
+    font-size: 3rem;
+    font-weight: 700;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.3;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    }
+    to {
+        text-shadow: 0 0 40px rgba(255, 255, 255, 0.8), 0 0 60px rgba(255, 255, 255, 0.4);
+    }
+}
+
+/* ===== 主菜单 ===== */
+.main-menu {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(108, 92, 231, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(0, 184, 148, 0.1) 0%, transparent 50%),
+        linear-gradient(135deg, var(--dark-bg) 0%, var(--darker-bg) 100%);
+}
+
+.menu-container {
+    text-align: center;
+    padding: 40px;
+    animation: fadeInUp 0.8s ease;
+}
+
+.game-title {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #fff 0%, var(--secondary-color) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 40px rgba(108, 92, 231, 0.3);
+}
+
+.game-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: 50px;
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 18px 40px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    box-shadow: 0 4px 20px rgba(108, 92, 231, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(108, 92, 231, 0.6);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--success-color) 0%, #00cec9 100%);
+    color: white;
+    box-shadow: 0 4px 20px rgba(0, 184, 148, 0.4);
+}
+
+.btn-success:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0, 184, 148, 0.6);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-3px);
+}
+
+.btn-icon {
+    font-size: 1.5rem;
+}
+
+/* ===== 页面通用样式 ===== */
+.page {
+    min-height: 100vh;
+    padding: 20px;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--border-radius);
+}
+
+.back-btn {
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 8px;
+    color: var(--text-primary);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.page-header h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+/* ===== 角色配置页面 ===== */
+.character-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.character-card {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 200px;
+}
+
+.character-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.character-card.selected {
+    border-color: var(--success-color);
+    box-shadow: 0 0 20px rgba(0, 184, 148, 0.3);
+}
+
+.character-card.selected::after {
+    content: '✓';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    background: var(--success-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* 角色卡片编辑模式 */
+.character-card .card-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.character-card .card-actions {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    display: flex;
+    gap: 8px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.character-card:hover .card-actions {
+    opacity: 1;
+}
+
+.character-card .edit-btn,
+.character-card .delete-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.character-card .edit-btn {
+    background: rgba(108, 92, 231, 0.8);
+}
+
+.character-card .edit-btn:hover {
+    background: var(--primary-color);
+}
+
+.character-card .delete-btn {
+    background: rgba(231, 76, 60, 0.8);
+}
+
+.character-card .delete-btn:hover {
+    background: var(--danger-color);
+}
+
+.character-card.editing {
+    grid-column: span 2;
+    background: rgba(108, 92, 231, 0.1);
+    border-color: var(--primary-color);
+}
+
+.edit-form {
+    width: 100%;
+    padding: 10px;
+}
+
+.edit-avatar-input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+}
+
+.edit-name-input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.edit-prompt-input {
+    width: 100%;
+    height: 100px;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.edit-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.edit-actions button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: var(--transition);
+}
+
+.edit-actions button:first-child {
+    background: var(--success-color);
+    color: white;
+}
+
+.edit-actions button:last-child {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+}
+
+.edit-actions button:hover {
+    transform: translateY(-2px);
+}
+
+/* 头像上传样式 */
+.avatar-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.edit-avatar-preview {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+.upload-btn {
+    padding: 8px 16px;
+    background: var(--primary-color);
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.upload-btn:hover {
+    background: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+.avatar-filename {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.character-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    object-fit: cover;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    transition: var(--transition);
+}
+
+.character-card:hover .character-avatar {
+    border-color: var(--primary-color);
+    transform: scale(1.05);
+}
+
+.character-name {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.character-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.config-actions {
+    text-align: center;
+    padding: 20px;
+}
+
+/* ===== 设置页面 ===== */
+.settings-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.setting-item {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.setting-item label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    min-width: 120px;
+}
+
+.setting-item input[type="number"] {
+    width: 80px;
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.setting-desc {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-left: auto;
+}
+
+/* 开关样式 */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 30px;
+    flex-shrink: 0;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.2);
+    transition: .3s;
+    border-radius: 30px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 24px;
+    width: 24px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .3s;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+input:checked + .slider {
+    background-color: var(--success-color);
+}
+
+input:checked + .slider:before {
+    transform: translateX(30px);
+}
+
+/* 视图模式滑块样式 */
+.view-mode-setting {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 10px;
+}
+
+.view-mode-setting > label:first-child {
+    margin-bottom: 5px;
+}
+
+.view-mode-slider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+}
+
+.view-mode-label {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    transition: var(--transition);
+}
+
+.view-mode-label.active {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* 大号开关 */
+.switch-large {
+    width: 80px;
+    height: 36px;
+}
+
+.switch-large .slider-large {
+    border-radius: 36px;
+}
+
+.switch-large .slider-large:before {
+    height: 28px;
+    width: 28px;
+    left: 4px;
+    bottom: 4px;
+}
+
+.switch-large input:checked + .slider-large:before {
+    transform: translateX(44px);
+}
+
+/* 开关标签样式 */
+.setting-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.setting-item > label:first-child {
+    min-width: 100px;
+    font-weight: 600;
+}
+
+.setting-desc {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-left: auto;
+}
+
+/* 角色提示词输入 */
+.role-prompts {
+    flex-direction: column;
+    align-items: stretch !important;
+}
+
+.role-prompts > label {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.prompt-inputs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    width: 100%;
+}
+
+.prompt-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.prompt-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--secondary-color);
+    padding-left: 5px;
+}
+
+.prompt-item textarea {
+    width: 100%;
+    height: 150px;
+    padding: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    resize: vertical;
+    font-family: inherit;
+    line-height: 1.6;
+}
+
+.prompt-item textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* ===== 游戏主界面 ===== */
+.game-interface {
+    display: grid;
+    grid-template-columns: 260px 8px minmax(0, 1fr) 8px 260px;
+    height: 100vh;
+    background: linear-gradient(135deg, var(--dark-bg) 0%, var(--darker-bg) 100%);
+    overflow: hidden;
+}
+
+/* 拖动条样式 */
+.resize-handle {
+    width: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    cursor: col-resize;
+    transition: background 0.2s ease;
+    position: relative;
+    z-index: 10;
+}
+
+.resize-handle:hover {
+    background: rgba(108, 92, 231, 0.5);
+}
+
+.resize-handle.resizing {
+    background: rgba(108, 92, 231, 0.8);
+}
+
+.resize-handle::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 2px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 1px;
+}
+
+/* 左侧边栏 */
+.sidebar {
+    background: rgba(0, 0, 0, 0.3);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sidebar-header h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.phase-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.phase-badge.night {
+    background: linear-gradient(135deg, #2d1b4e 0%, #1a1a3e 100%);
+    color: #a29bfe;
+}
+
+.phase-badge.day {
+    background: linear-gradient(135deg, #f39c12 0%, #f1c40f 100%);
+    color: #1a1a2e;
+}
+
+.player-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+}
+
+.player-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    transition: var(--transition);
+    position: relative;
+}
+
+.player-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.player-item.dead {
+    opacity: 0.5;
+}
+
+.player-item.dead::after {
+    content: '☠️';
+    position: absolute;
+    right: 10px;
+    font-size: 1.2rem;
+}
+
+.player-avatar-small {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.player-avatar-small:hover {
+    transform: scale(1.1);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 15px rgba(108, 92, 231, 0.5);
+}
+
+.player-item.dead .player-avatar-small {
+    filter: grayscale(100%);
+}
+
+.player-info {
+    flex: 1;
+}
+
+.player-name {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.player-role {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+.game-info {
+    padding: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 1.1rem;
+}
+
+.info-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* 中间聊天区域 - 4:3比例，高度与视口相同 */
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    background: rgba(0, 0, 0, 0.2);
+    height: 100vh;
+    width: 100%;
+    max-width: min(calc(100vh * 4 / 3), 100%); /* 4:3 比例的最大宽度，但不超过父容器 */
+    margin: 0 auto; /* 水平居中 */
+    position: relative;
+    min-width: 0; /* 允许收缩 */
+}
+
+.chat-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.chat-header h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.view-mode-toggle {
+    display: flex;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 4px;
+    border-radius: 8px;
+}
+
+.view-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: var(--transition);
+}
+
+.view-btn.active {
+    background: var(--primary-color);
+    color: white;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-height: 0;
+}
+
+/* 消息气泡 */
+.message {
+    display: flex;
+    gap: 12px;
+    max-width: 80%;
+    animation: messageSlide 0.3s ease;
+}
+
+@keyframes messageSlide {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message.own {
+    flex-direction: row-reverse;
+    align-self: flex-end;
+}
+
+.message-avatar {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    flex-shrink: 0;
+}
+
+.message-content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.message-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1rem;
+}
+
+.message-author {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.message-time {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.message-bubble {
+    padding: 14px 20px;
+    border-radius: 20px;
+    background: var(--card-bg);
+    color: var(--text-primary);
+    font-size: 1.15rem;
+    line-height: 1.6;
+    word-wrap: break-word;
+}
+
+.message.own .message-bubble {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+}
+
+.message.system .message-bubble {
+    background: rgba(255, 255, 255, 0.1);
+    text-align: center;
+    font-style: italic;
+}
+
+.message.death .message-bubble {
+    background: rgba(231, 76, 60, 0.3);
+    border: 1px solid var(--danger-color);
+}
+
+/* 系统阶段消息 - 居中、不同样式 */
+.message.system-phase {
+    align-self: center;
+    max-width: 90%;
+    margin: 10px 0;
+}
+
+.message.system-phase .message-content {
+    align-items: center;
+    width: 100%;
+}
+
+.message.system-phase .message-bubble {
+    background: linear-gradient(135deg, rgba(108, 92, 231, 0.2) 0%, rgba(162, 155, 254, 0.2) 100%);
+    border: 2px solid rgba(108, 92, 231, 0.5);
+    border-radius: 25px;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(108, 92, 231, 0.3);
+    text-shadow: 0 0 10px rgba(108, 92, 231, 0.5);
+}
+
+/* 不同阶段的颜色 */
+.message.system-phase.phase-night .message-bubble {
+    background: linear-gradient(135deg, rgba(45, 27, 78, 0.4) 0%, rgba(26, 26, 62, 0.4) 100%);
+    border-color: rgba(162, 155, 254, 0.6);
+    box-shadow: 0 4px 20px rgba(162, 155, 254, 0.3);
+    text-shadow: 0 0 10px rgba(162, 155, 254, 0.5);
+}
+
+.message.system-phase.phase-day .message-bubble {
+    background: linear-gradient(135deg, rgba(243, 156, 18, 0.3) 0%, rgba(241, 196, 15, 0.3) 100%);
+    border-color: rgba(243, 156, 18, 0.6);
+    box-shadow: 0 4px 20px rgba(243, 156, 18, 0.3);
+    text-shadow: 0 0 10px rgba(243, 156, 18, 0.5);
+}
+
+.message.system-phase.phase-wolf .message-bubble {
+    background: linear-gradient(135deg, rgba(139, 0, 0, 0.4) 0%, rgba(74, 0, 0, 0.4) 100%);
+    border-color: rgba(231, 76, 60, 0.6);
+    box-shadow: 0 4px 20px rgba(231, 76, 60, 0.3);
+    text-shadow: 0 0 10px rgba(231, 76, 60, 0.5);
+}
+
+.message.system-phase.phase-seer .message-bubble {
+    background: linear-gradient(135deg, rgba(39, 174, 96, 0.3) 0%, rgba(46, 204, 113, 0.3) 100%);
+    border-color: rgba(46, 204, 113, 0.6);
+    box-shadow: 0 4px 20px rgba(46, 204, 113, 0.3);
+    text-shadow: 0 0 10px rgba(46, 204, 113, 0.5);
+}
+
+.message.system-phase.phase-witch .message-bubble {
+    background: linear-gradient(135deg, rgba(155, 89, 182, 0.3) 0%, rgba(142, 68, 173, 0.3) 100%);
+    border-color: rgba(155, 89, 182, 0.6);
+    box-shadow: 0 4px 20px rgba(155, 89, 182, 0.3);
+    text-shadow: 0 0 10px rgba(155, 89, 182, 0.5);
+}
+
+.message.system-phase.phase-vote .message-bubble {
+    background: linear-gradient(135deg, rgba(211, 84, 0, 0.3) 0%, rgba(230, 126, 34, 0.3) 100%);
+    border-color: rgba(230, 126, 34, 0.6);
+    box-shadow: 0 4px 20px rgba(230, 126, 34, 0.3);
+    text-shadow: 0 0 10px rgba(230, 126, 34, 0.5);
+}
+
+.message.system-phase.phase-death .message-bubble {
+    background: linear-gradient(135deg, rgba(44, 62, 80, 0.5) 0%, rgba(52, 73, 94, 0.5) 100%);
+    border-color: rgba(231, 76, 60, 0.8);
+    box-shadow: 0 4px 20px rgba(231, 76, 60, 0.4);
+    text-shadow: 0 0 10px rgba(231, 76, 60, 0.6);
+    color: #ff6b6b;
+}
+
+/* 普通系统消息（非阶段） */
+.message.system-info {
+    align-self: center;
+    max-width: 80%;
+}
+
+.message.system-info .message-content {
+    align-items: center;
+}
+
+.message.system-info .message-bubble {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+/* 死亡消息样式 */
+.message.system-death {
+    align-self: center;
+    max-width: 90%;
+    margin: 15px 0;
+}
+
+.message.system-death .message-content {
+    align-items: center;
+    width: 100%;
+}
+
+.message.system-death .message-bubble {
+    background: linear-gradient(135deg, rgba(44, 62, 80, 0.6) 0%, rgba(52, 73, 94, 0.6) 100%);
+    border: 2px solid rgba(231, 76, 60, 0.8);
+    border-radius: 25px;
+    padding: 18px 35px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #ff6b6b;
+    text-align: center;
+    box-shadow: 0 4px 25px rgba(231, 76, 60, 0.5);
+    text-shadow: 0 0 15px rgba(231, 76, 60, 0.8);
+    animation: deathPulse 2s ease-in-out infinite;
+}
+
+@keyframes deathPulse {
+    0%, 100% {
+        box-shadow: 0 4px 25px rgba(231, 76, 60, 0.5);
+    }
+    50% {
+        box-shadow: 0 4px 35px rgba(231, 76, 60, 0.8);
+    }
+}
+
+/* 聊天输入区域 */
+.chat-input-area {
+    padding: 15px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.input-hint {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+}
+
+/* 右侧日志面板 */
+.log-panel {
+    background: rgba(0, 0, 0, 0.3);
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.log-header {
+    padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.log-header h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.log-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+}
+
+.log-item {
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 0.85rem;
+    border-left: 3px solid transparent;
+}
+
+.log-item.info {
+    border-left-color: var(--primary-color);
+}
+
+.log-item.death {
+    border-left-color: var(--danger-color);
+    background: rgba(231, 76, 60, 0.1);
+}
+
+.log-item.vote {
+    border-left-color: var(--warning-color);
+}
+
+.log-time {
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    margin-bottom: 4px;
+}
+
+/* ===== 弹窗 ===== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: var(--border-radius);
+    text-align: center;
+    max-width: 500px;
+    animation: modalSlide 0.3s ease;
+}
+
+@keyframes modalSlide {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-content h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    color: var(--text-secondary);
+    margin-bottom: 25px;
+}
+
+/* 游戏结束弹窗 */
+.game-over-content {
+    position: relative;
+    max-width: 500px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+/* 角色信息弹窗 */
+.character-info-content {
+    max-width: 600px;
+    width: 90%;
+    text-align: left;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 2rem;
+    cursor: pointer;
+    transition: var(--transition);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.close-btn:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.character-info-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.character-info-title h2 {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+}
+
+.info-role {
+    display: inline-block;
+    padding: 6px 16px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: white;
+}
+
+.character-info-body h3 {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.info-prompt {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    padding: 20px;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--text-primary);
+    max-height: 300px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+/* ===== 滚动条样式 ===== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* ===== 响应式设计 ===== */
+@media (max-width: 1400px) {
+    .game-interface {
+        grid-template-columns: 220px minmax(0, 1fr) 220px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .game-interface {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr auto;
+    }
+    
+    .chat-container {
+        max-width: 100%;
+        height: auto;
+        min-height: 60vh;
+    }
+    
+    .sidebar, .log-panel {
+        max-height: 200px;
+    }
+}
+
+@media (max-width: 600px) {
+    .game-title {
+        font-size: 2.5rem;
+    }
+    
+    .character-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .prompt-inputs {
+        grid-template-columns: 1fr;
+    }
+}

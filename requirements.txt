@@ -1,0 +1,17 @@
+# Web框架
+flask
+flask-cors
+flask-socketio
+
+# 游戏核心
+agentscope[full]
+python-dotenv
+pydantic
+colorama
+
+# 异步支持
+asyncio-mqtt
+
+# 工具库
+requests
+pillow

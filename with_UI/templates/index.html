@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三国狼人杀</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+<body>
+    <!-- 过场动画容器 -->
+    <div id="transition-overlay" class="transition-overlay hidden">
+        <div class="effects-container" id="effects-container"></div>
+        <div class="transition-content">
+            <div class="phase-icon" id="phase-icon"></div>
+            <h1 id="transition-text" class="transition-text">夜幕降临</h1>
+            <p id="transition-subtext" class="transition-subtext"></p>
+        </div>
+    </div>
+
+    <!-- 主菜单 -->
+    <div id="main-menu" class="main-menu">
+        <div class="menu-container">
+            <h1 class="game-title">🎭 三国狼人杀</h1>
+            <p class="game-subtitle">AI驱动的沉浸式狼人杀体验</p>
+            
+            <div class="menu-buttons">
+                <button class="menu-btn btn-primary" onclick="showCharacterConfig()">
+                    <span class="btn-icon">👥</span>
+                    <span class="btn-text">配置角色</span>
+                </button>
+                <button class="menu-btn btn-success" onclick="startGame()">
+                    <span class="btn-icon">▶️</span>
+                    <span class="btn-text">开始游戏</span>
+                </button>
+                <button class="menu-btn btn-secondary" onclick="showSettings()">
+                    <span class="btn-icon">⚙️</span>
+                    <span class="btn-text">基础设置</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 角色配置页面 -->
+    <div id="character-config" class="page hidden">
+        <div class="page-header">
+            <button class="back-btn" onclick="showMainMenu()">← 返回</button>
+            <h2>配置角色</h2>
+        </div>
+        <div class="character-grid" id="character-grid">
+            <!-- 动态生成角色卡片 -->
+        </div>
+        <div class="config-actions">
+            <button class="btn-success" onclick="addNewCharacter()">+ 新增角色</button>
+            <button class="btn-primary" onclick="saveCharacterConfig()">保存配置</button>
+        </div>
+    </div>
+
+    <!-- 设置页面 -->
+    <div id="settings-page" class="page hidden">
+        <div class="page-header">
+            <button class="back-btn" onclick="showMainMenu()">← 返回</button>
+            <h2>基础设置</h2>
+        </div>
+        <div class="settings-container">
+            <div class="setting-item">
+                <label>讨论轮数</label>
+                <input type="number" id="discussion-rounds" min="1" max="10" value="3">
+            </div>
+            <div class="setting-item view-mode-setting">
+                <label>视图模式</label>
+                <div class="view-mode-slider">
+                    <span class="view-mode-label left">上帝模式</span>
+                    <label class="switch switch-large">
+                        <input type="checkbox" id="view-mode-toggle">
+                        <span class="slider slider-large"></span>
+                    </label>
+                    <span class="view-mode-label right">旁观模式</span>
+                </div>
+                <span class="setting-desc" id="view-mode-desc">显示所有玩家的身份</span>
+            </div>
+            <div class="setting-item role-prompts">
+                <label>职业提示词</label>
+                <div class="prompt-inputs">
+                    <div class="prompt-item">
+                        <span class="prompt-label">狼人</span>
+                        <textarea id="wolf-prompt"></textarea>
+                    </div>
+                    <div class="prompt-item">
+                        <span class="prompt-label">平民</span>
+                        <textarea id="villager-prompt"></textarea>
+                    </div>
+                    <div class="prompt-item">
+                        <span class="prompt-label">预言家</span>
+                        <textarea id="seer-prompt"></textarea>
+                    </div>
+                    <div class="prompt-item">
+                        <span class="prompt-label">女巫</span>
+                        <textarea id="witch-prompt"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="config-actions">
+            <button class="btn-primary" onclick="saveSettings()">保存设置</button>
+        </div>
+    </div>
+
+    <!-- 游戏主界面 -->
+    <div id="game-interface" class="game-interface hidden">
+        <!-- 左侧玩家列表 -->
+        <div class="sidebar" id="left-sidebar">
+            <div class="sidebar-header">
+                <h3>玩家列表</h3>
+                <span id="game-phase" class="phase-badge">夜晚</span>
+            </div>
+            <div class="player-list" id="player-list">
+                <!-- 动态生成玩家 -->
+            </div>
+            <div class="game-info">
+                <div class="info-item">
+                    <span class="info-label">第</span>
+                    <span id="day-number" class="info-value">1</span>
+                    <span class="info-label">天</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 左侧拖动条 -->
+        <div class="resize-handle resize-handle-left" id="resize-handle-left"></div>
+
+        <!-- 中间聊天区域 (4:3比例) -->
+        <div class="chat-container" id="chat-container">
+            <div class="chat-header">
+                <h3 id="chat-title">游戏大厅</h3>
+                <div class="view-mode-toggle">
+                    <button id="view-god" class="view-btn active" onclick="setViewMode('god')">上帝</button>
+                    <button id="view-spectator" class="view-btn" onclick="setViewMode('spectator')">旁观</button>
+                </div>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <!-- 动态生成消息 -->
+            </div>
+            <div class="chat-input-area">
+                <div class="input-hint">AI玩家自动发言中...</div>
+            </div>
+        </div>
+
+        <!-- 右侧拖动条 -->
+        <div class="resize-handle resize-handle-right" id="resize-handle-right"></div>
+
+        <!-- 右侧游戏日志 -->
+        <div class="log-panel" id="right-panel">
+            <div class="log-header">
+                <h3>游戏日志</h3>
+            </div>
+            <div class="log-content" id="log-content">
+                <!-- 动态生成日志 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 游戏结束弹窗 -->
+    <div id="game-over-modal" class="modal hidden" onclick="closeGameOverModal(event)">
+        <div class="modal-content game-over-content" onclick="event.stopPropagation()">
+            <button class="close-btn" onclick="closeGameOverModal()">&times;</button>
+            <h2 id="winner-text">游戏结束</h2>
+            <p id="winner-desc"></p>
+            <div class="modal-buttons">
+                <button class="btn-primary" onclick="returnToMenu()">返回主菜单</button>
+                <button class="btn-secondary" onclick="closeGameOverModal()">继续查看</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 角色信息弹窗 -->
+    <div id="character-info-modal" class="modal hidden" onclick="closeCharacterInfo(event)">
+        <div class="modal-content character-info-content" onclick="event.stopPropagation()">
+            <button class="close-btn" onclick="closeCharacterInfo()">&times;</button>
+            <div class="character-info-header">
+                <img id="info-avatar" src="" alt="" class="info-avatar">
+                <div class="character-info-title">
+                    <h2 id="info-name"></h2>
+                    <span id="info-role" class="info-role"></span>
+                </div>
+            </div>
+            <div class="character-info-body">
+                <h3>角色提示词</h3>
+                <div id="info-prompt" class="info-prompt"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
