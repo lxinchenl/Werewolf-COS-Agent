@@ -21,13 +21,13 @@ LLM_BASE_URL=your_base_url
 
 ## 启动游戏
 
-###终端版本
+### 终端版本
 
 ```bash
 python main.py
 ```
 
-###UI版本
+### UI版本
 
 ```bash
 python start.py
